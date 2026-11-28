@@ -25,7 +25,7 @@ jobs:
               if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi
             done
           done
-          cp "$(find . -name 'index*.html' | head -n 1)" ../site/index.html
+          find . -type f ! -name '*.zip' -exec cp {} ../site/ \;
           grep -q batkahi-36ec8 ../site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
