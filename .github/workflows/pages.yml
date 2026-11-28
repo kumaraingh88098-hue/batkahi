@@ -15,18 +15,22 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - name: Zip kholo
+        with:
+          fetch-depth: 0
+      - name: Sabse nayi zip kholo
         run: |
+          newest=$(for f in *.zip; do echo "$(git log -1 --format=%ct -- "$f") $f"; done | sort -n | tail -n 1 | cut -d' ' -f2-)
           mkdir work site
-          cp *.zip work/
+          cp "$newest" work/
           cd work
-          for i in 1 2 3 4; do
+          for i in 1 2 3 4 5; do
             for z in *.zip; do
-              if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi
+              if [ -f "$z" ]; then mv "$z" ../cur.tmp; unzip -o ../cur.tmp; rm ../cur.tmp; fi
             done
           done
           find . -type f ! -name '*.zip' -exec cp {} ../site/ \;
           grep -q batkahi-36ec8 ../site/index.html
+          grep -q adminUser ../site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
