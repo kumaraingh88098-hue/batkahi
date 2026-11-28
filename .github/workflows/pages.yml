@@ -1,0 +1,35 @@
+name: Website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Zip kholo
+        run: |
+          mkdir work site
+          cp *.zip work/
+          cd work
+          for i in 1 2; do
+            for z in *.zip; do
+              if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi
+            done
+          done
+          cp "$(find . -name 'index*.html' | head -n 1)" ../site/index.html
+          grep -q batkahi-36ec8 ../site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: d
+        uses: actions/deploy-pages@v4
