@@ -20,7 +20,7 @@ jobs:
           mkdir work site
           cp *.zip work/
           cd work
-          for i in 1 2; do
+          for i in 1 2 3 4; do
             for z in *.zip; do
               if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi
             done
